@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+pip-log.txt
+pip-delete-this-directory.txt
+.venv/
+venv/
+ENV/
+env/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+*.db
+
+# TensorFlow / Keras / Model files
+*.h5
+*.keras
+*.pb
+*.ckpt
+*.weights
+*.savedmodel/
+saved_models/
+checkpoints/
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# Environment variables
+.env.local
+.env.*.local
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# macOS
+__MACOSX/
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Grafana
+grafana/data/
+grafana.db
+
+# Prometheus
+prometheus/data/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+*.png
+
+tp_mlops/geometrie/knowledge/
+tp_mlops/geometrie/sample_images/

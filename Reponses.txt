@@ -1,0 +1,129 @@
+1. Quelle est la différence entre un run et un experiment ?
+-----------------------------------------------------------
+
+Un EXPERIMENT est un conteneur logique, on s'en sert pour ranger des entraînements(runs) qui ont le même objectif. 
+Par exemple, notre experiment "geometrie" contient tous les entraînements pour la classification 
+de formes géométriques.
+
+Un RUN est une exécution unique d'un entraînement avec des paramètres spécifiques, c'est beaucoup plus précis quoi. Chaque run 
+garde en mémorie ses propres paramètres (epochs, batch_size), métriques (accuracy, loss) et 
+artefacts (modèle, graphiques).
+
+Pour la faire courte ça nous fait :
+un experiment = plusieurs runs
+un run = une tentative d'entraînement avec paramètres donnés
+
+
+2. Pourquoi ne pas stocker le modèle directement sur le disque ?
+----------------------------------------------------------------
+
+Stocker un modèle uniquement sur le disque c'est ok au début mais après ça devient vite chiant.
+Aucun versionning tu fais que d'écraser ton fichier et l'ancienne version c'est bye. Les paramètres et les données avec lesquelles tu as entraîner ton modele c'est pareil.
+Et si tu travailles avec trois rigolos sur le même projet c'est burnout assuré ça revient à travailler sur git avec quelqu'un qui a jamais pull le main.
+
+MLflow notre sauveur résout ces problèmes en créant un registre centralisé avec métadonnées complètes, 
+versioning automatique et accès unifié pour toute l'équipe.
+
+
+3. À quoi sert le Model Registry ?
+-----------------------------------
+
+C'est un genre de catalogue centralisé il gère le cycle de vie complet des modèles.
+Du coup en lien avec le soucis vu avant il permet de versionner les modèles, gérer les différents stages (None, Staging, Production) et stocker les métadonnées associées.
+Après il fait d'autres trucs comme contrôler les accès et garder un historique complet des changements.
+C'est la passerelle entre l'entraînement et le déploiement.
+
+
+4. Pourquoi utiliser un stage Production ?
+-------------------------------------------
+
+Il sert à sécuriser le déploiement. Il sert de séparation, tout ce qu'on entraine n'est pas prêt à être utilisé en prod.
+Le mieux c'est d'entrainer, tester et ensuite mettre en prod.
+Il charge automatiquement la version "Production" et si tu as fait n'importe quoi hop retour version d'avant ni vu ni connu.
+
+
+5. Pourquoi Prometheus utilise un modèle pull ?
+------------------------------------------------
+
+Avec le modèle pull, c’est Prometheus qui vient récupérer les métriques.
+Il contrôle quand et comment, il les collecte en interrogeant les endpoints /metrics des applications surveillées.
+il détecte les services qui répondent pas.
+
+
+6. Quelle différence entre métrique et log ?
+---------------------------------------------
+
+Les métriques sont des valeurs numériques agrégées dans le temps.  
+Elles servent à répondre à des questions comme combien de requêtes ? Quelle latence ? Quel taux d’erreur ?
+
+Les logs sont des messages détaillés qui racontent ce qui s’est passé.  
+Ils servent surtout pour comprendre un bug ou analyser un incident précis.
+
+La ou les métriques servent à surveiller, les logs servent à comprendre.
+
+
+7. Pourquoi Grafana ne stocke pas les données ?
+------------------------------------------------
+
+Grafana est une couche de visualisation pure, pas une base de données. Son rôle se limite à afficher et visualiser les données.
+D'ou le fait d'utiliser Prometheus avec, comme ça elle interroge et affiche les métriques en temps réel. Chacun son rôle.
+
+
+8. Quelles métriques sont critiques pour une API ML ?
+------------------------------------------------------
+
+DISPONIBILITE : est-ce que l’API répond ? et le taux de succès et le taux d’erreur
+LES PERF : latence moyenne et p95, nb de requêtes par seconde
+QUALITE DU MODELE : répartition des prédictions par classe, niveau de confiance moyen et version du modèle déployé
+RESSOURCES : consommation CPU, mémoire et utilisation GPU
+
+Ces métriques permettent de détecter rapidement les dégradations (API lente, bug, comportement chelou) et déclencher des alertes.
+
+
+9. Pourquoi utiliser Docker pour le Machine Learning ?
+-------------------------------------------------------
+
+Docker permet d’éviter les problèmes d’environnement.
+
+Avec Docker tous le monde utilise exactement les mêmes versions, le modèle se comporte pareil en dev et en prod et le déploiement est teeeelement plus simple.
+C’est aussi pratique pour séparer les usages, un conteneur pour l’entraînement, un autre pour l’API.
+
+Pour le ML, Docker garantit que le modèle entraîné en dev ou pré-prod donnera les mêmes résultats en production.
+
+
+10. Quel est le rôle de MLflow ?
+---------------------------------
+
+MLflow est le centre de gravité du projet.
+Il sert pour suivre les expériences, comparer les runs, stocker les modèles, gérer les versions et faciliter le déploiement.
+
+Il fait le lien entre le gars qui entraîne et l’ingé qui déploie.  
+Du coup, on sait toujours quel modèle est en prod et comment il a été créé.
+
+11. Pourquoi séparer l'entraînement et l'API ?
+-----------------------------------------------
+
+Alors la faut pas tout mélanger.
+L'entraînement c'est lourd, ça bouffe du CPU/GPU et ça peut prendre des heures.
+L'API elle doit être légère, stable, rapide et dispo 24/7 pour répondre aux requêtes des utilisateurs.
+
+12. À quoi servent Prometheus et Grafana ?
+-------------------------------------------
+
+Prometheus sert à collecter et stocker les métriques.  
+Grafana sert à les afficher et les analyser.
+Et une fois associéss, ils forment une solution de monitoring complète, surveillance de l'API, détections des problèmes et visualisation des performances.
+
+
+13. Quels sont les éléments manquants à ce TP pour faire un pipeline DevOps/MLOps complet ?
+--------------------------------------------------------------------------------------------
+
+Pour une pipeline complète, scalable et sécurisé, il faudrait au moins :
+- du CI/CD automatisé
+- des tests (unitaires, intégration, performance)
+- du versioning de données
+- de la détection de drift
+- de la sécurité (auth, HTTPS, secrets)
+- une orchestration type Kubernetes
+- du logging centralisé
+- des alertes automatiques

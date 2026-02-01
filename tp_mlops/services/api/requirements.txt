@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+mlflow==2.9.2
+tensorflow
+numpy
+pillow
+prometheus_client
+python-multipart

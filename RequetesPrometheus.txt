@@ -1,0 +1,6 @@
+Pour recréer le Dashboard avec les 4 panels du screen
+
+Total Requêtes : sum(http_requests_total)
+Requêtes par seconde : sum(rate(http_requests_total[1m]))
+Distribution Status : sum by (status) (http_requests_total)
+Latence : rate(http_request_duration_seconds_sum[1m]) / rate(http_request_duration_seconds_count[1m])
